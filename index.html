@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระบบงานเอกสาร สภ.สาคู — เงินกองทุนสืบสวนฯ</title>
+<meta name="description" content="ระบบสร้างเอกสารเบิกเงินกองทุนเพื่อการสืบสวน สอบสวนฯ และระบบบันทึกข้อความราชการ">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ฟอนต์ราชการ TH SarabunIT๙ — ใช้จากเครื่องผู้ใช้ก่อน ถ้าไม่มีให้วาง THSarabunIT9.ttf ใน fonts/ */
+@font-face{
+  font-family:'TH SarabunIT๙';
+  src:local('TH SarabunIT๙'), local('TH SarabunIT9'), local('THSarabunIT๙'), local('TH Sarabun IT๙'),
+      url('fonts/THSarabunIT9.ttf') format('truetype');
+  font-display:swap;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+/* โทน flat design กระดาษครีม สไตล์ตำรวจ-นักสืบ */
+:root{--navy:#24384a;--navy2:#2f4a5e;--gold:#c39d3f;--teal:#3e8f84;--moss:#7ca55b;--coral:#d9604f;
+  --bg:#f1eee5;--card:#fdfcf8;--line:#e0d9c8;--muted:#8a8471}
+body{font-family:'TH SarabunIT๙','Sarabun',sans-serif;color:#2b3540;background:var(--bg);min-height:100vh;overflow-x:hidden}
+svg.ic-line{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* ===== แถบฮีโร่กรมท่าแบน + วงแหวนประดับ (สไตล์ภาพต้นแบบ) ===== */
+.hero{background:var(--navy);color:#fff;text-align:center;padding:56px 20px 74px;position:relative;overflow:hidden;border-bottom:5px solid var(--gold)}
+.hero::before{content:'';position:absolute;left:-90px;bottom:-120px;width:380px;height:380px;border:2px solid rgba(255,255,255,.07);border-radius:50%}
+.hero::after{content:'';position:absolute;right:-60px;top:-80px;width:300px;height:300px;border:2px solid rgba(201,162,68,.28);border-radius:50%}
+.hero>*{position:relative;z-index:1}
+.hero .crest img{height:140px;width:auto;filter:drop-shadow(0 8px 24px rgba(0,0,0,.45));animation:logofloat 5s ease-in-out infinite}
+@keyframes logofloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.crest-fb{width:110px;height:110px;margin:0 auto;border:2.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.crest-fb svg{width:56px;height:56px}
+.hero h1{font-size:30px;font-weight:800;margin-top:14px;letter-spacing:1px}
+.deco-rule{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:12px;color:var(--gold)}
+.deco-rule::before,.deco-rule::after{content:'';height:1px;width:64px;background:rgba(255,255,255,.35)}
+.deco-rule svg{width:15px;height:15px}
+.hero p{font-size:17px;opacity:.85;margin-top:12px;max-width:640px;margin-inline:auto;letter-spacing:.3px}
+.badge{display:inline-flex;align-items:center;gap:7px;margin-top:18px;font-size:12.5px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:6px 16px;border-radius:20px;color:#fff;letter-spacing:.5px}
+.dot{width:8px;height:8px;border-radius:50%;background:#9fd977;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+/* ===== วงแหวนไอคอน 3 วง (สไตล์ไอคอนวงกลมในภาพต้นแบบ) ===== */
+.ringrow{display:flex;gap:34px;justify-content:center;margin:-46px auto 0;position:relative;z-index:2;flex-wrap:wrap;padding:0 16px}
+.ring{width:92px;height:92px;border-radius:50%;background:var(--card);border:2px solid var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--navy);box-shadow:0 8px 22px rgba(50,40,15,.14);animation:fadeUp .7s ease backwards}
+.ring:nth-child(2){animation-delay:.12s;border-color:var(--teal);color:var(--teal)}
+.ring:nth-child(3){animation-delay:.24s;border-color:var(--coral);color:var(--coral)}
+.ring svg{width:30px;height:30px}
+.ring small{font-size:10.5px;font-weight:700;letter-spacing:.4px}
+/* ===== การ์ดระบบ ===== */
+.cards{max-width:960px;margin:34px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.appcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;position:relative;overflow:hidden;animation:fadeUp .8s ease backwards;transition:transform .25s ease,box-shadow .25s;box-shadow:0 2px 6px rgba(60,50,20,.06)}
+.appcard:nth-child(1){animation-delay:.15s}
+.appcard:nth-child(2){animation-delay:.3s}
+.appcard:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(60,50,20,.16)}
+.appcard::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--gold)}
+.appcard:nth-child(2)::before{background:var(--teal)}
+.appcard .icring{width:58px;height:58px;border:2px solid var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--navy);margin-bottom:10px}
+.appcard .icring svg{width:28px;height:28px}
+.appcard h2{font-size:22px;color:var(--navy);font-weight:700;letter-spacing:.3px}
+.appcard .tag{display:inline-block;font-size:11.5px;color:var(--gold);font-weight:700;letter-spacing:1.5px;margin-bottom:8px}
+.appcard ul{list-style:none;margin:12px 0 20px}
+.appcard li{font-size:15px;color:#5c6357;padding:4px 0 4px 24px;position:relative}
+.appcard li::before{content:"";position:absolute;left:2px;top:11px;width:12px;height:6px;border-left:2px solid var(--moss);border-bottom:2px solid var(--moss);transform:rotate(-45deg)}
+.enter{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border-radius:12px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:.4px;transition:transform .15s,box-shadow .25s,filter .15s}
+.enter:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(36,56,74,.4);filter:brightness(1.08)}
+.enter:active{transform:scale(.98)}
+.enter .arrow{transition:transform .2s}
+.enter:hover .arrow{transform:translateX(4px)}
+footer{text-align:center;color:var(--muted);font-size:13.5px;padding:44px 20px 30px;animation:fadeUp 1s ease;letter-spacing:.3px}
+footer .frule{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:14px;color:var(--gold)}
+footer .frule::before,footer .frule::after{content:'';height:1px;width:70px;background:var(--line)}
+footer .frule svg{width:14px;height:14px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media(max-width:560px){.hero h1{font-size:23px}.hero{padding-top:40px}.ringrow{gap:16px}}
+</style>
+</head>
+<body>
+<!-- ชุดไอคอนเส้นบางสไตล์นักสืบ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-badge" viewBox="0 0 24 24"><path d="M12 2.6l7.5 2.7v6.1c0 4.6-3.1 7.9-7.5 10-4.4-2.1-7.5-5.4-7.5-10V5.3z"/><path d="M12 7.4l1.3 2.6 2.8.4-2 2 .4 2.8L12 13.9l-2.5 1.3.4-2.8-2-2 2.8-.4z"/></symbol>
+  <symbol id="i-magnify" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.3"/><path d="M15.2 15.2L21 21"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2.8h8l4 4V21H6z"/><path d="M14 2.8V7h4"/><path d="M9 12h6M9 15.5h6"/></symbol>
+  <symbol id="i-baht" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 7.6h2.9a2.1 2.1 0 0 1 0 4.2H9.6h3.3a2.2 2.2 0 0 1 0 4.4H9.6z"/><path d="M9.6 7.6v8.6M12 5.7v1.9M12 16.2v1.9"/></symbol>
+  <symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M4 8.6A9 9 0 0 1 12 4a9 9 0 0 1 8 4.6"/><path d="M6.4 12a5.6 5.6 0 0 1 11.2 0c0 2.8-.4 5.1-1.3 7.4"/><path d="M9.2 12a2.8 2.8 0 0 1 5.6 0c0 2.5-.4 4.7-1.1 6.8"/><path d="M12 12.2c0 2.2-.3 4.1-1 6.1"/></symbol>
+</svg>
+
+<div class="hero">
+  <div class="crest"><img src="logo.png" alt="SAKHU DETECTIVE" style="height:180px;width:auto;max-width:260px;object-fit:contain;filter:drop-shadow(0 12px 28px rgba(0,0,0,.45))" onerror="this.parentElement.innerHTML='<div class=&quot;crest-fb&quot;><svg class=&quot;ic-line&quot;><use href=&quot;#i-badge&quot;/></svg></div>'"></div>
+  <h1>ระบบงานเอกสาร สภ.สาคู</h1>
+  <div class="deco-rule"><svg class="ic-line"><use href="#i-magnify"/></svg></div>
+  <p>ศูนย์รวมระบบสร้างเอกสารราชการ ลดเวลาการทำงาน กรอกครั้งเดียวสร้างเอกสารครบทุกฉบับ พร้อมฐานข้อมูลใช้ร่วมกันทั้งทีม</p>
+  <div class="badge"><span class="dot"></span> ระบบพร้อมใช้งาน · เชื่อมฐานข้อมูลออนไลน์</div>
+</div>
+
+<div class="ringrow">
+  <div class="ring"><svg class="ic-line"><use href="#i-magnify"/></svg><small>สืบสวน</small></div>
+  <div class="ring"><svg class="ic-line"><use href="#i-doc"/></svg><small>เอกสาร</small></div>
+  <div class="ring"><svg class="ic-line"><use href="#i-baht"/></svg><small>กองทุน</small></div>
+</div>
+
+<main class="cards">
+  <div class="appcard">
+    <div class="icring"><svg class="ic-line"><use href="#i-baht"/></svg></div>
+    <span class="tag">ระบบที่ 1</span>
+    <h2>เอกสารเบิกเงินกองทุนสืบสวนฯ</h2>
+    <ul>
+      <li>บันทึกขอเบิก · เชิญประชุม · รายงานการประชุม</li>
+      <li>ใบสำคัญรับเงิน · บัญชีหน้างบ · บัญชีคุม (Excel)</li>
+      <li>แดชบอร์ดสถิติ + คลังหมายจับกลาง</li>
+      <li>กรอกครั้งเดียว สร้างครบทุกฉบับใน 1 คลิก</li>
+    </ul>
+    <a class="enter" href="./fund-system.html">เข้าใช้งาน <span class="arrow">→</span></a>
+  </div>
+
+  <div class="appcard">
+    <div class="icring"><svg class="ic-line"><use href="#i-magnify"/></svg></div>
+    <span class="tag">ระบบที่ 2</span>
+    <h2>ทำรายงานการสืบสวน</h2>
+    <ul>
+      <li>แบบฟอร์มบันทึกข้อความ ตรงต้นฉบับ 100%</li>
+      <li>อ่านข้อความจากไฟล์ PDF / Word / รูปภาพ</li>
+      <li>แทรกรูปภาพประกอบ + บันทึกอัตโนมัติ ย้อนกลับได้</li>
+      <li>เครื่องมือแก้ไขละเอียด · ส่งออก Word</li>
+    </ul>
+    <a class="enter" href="./report-system.html">เข้าใช้งาน <span class="arrow">→</span></a>
+  </div>
+
+  <div class="appcard">
+    <div class="icring"><svg class="ic-line"><use href="#i-doc"/></svg></div>
+    <span class="tag">ระบบที่ 3</span>
+    <h2>สร้างฟอร์มบันทึกข้อความ</h2>
+    <ul>
+      <li>กระดาษ A4 ตราครุฑ มาตรฐานงานสารบรรณ</li>
+      <li>แก้ไขเนื้อหาได้อิสระ (WYSIWYG)</li>
+      <li>ส่งออก Word (.docx) และสั่งพิมพ์ PDF</li>
+      <li>บันทึกเก็บในฐานข้อมูล ค้นย้อนหลังได้</li>
+    </ul>
+    <a class="enter" href="./memo-system.html">เข้าใช้งาน <span class="arrow">→</span></a>
+  </div>
+</main>
+
+<footer>
+  <div class="frule"><svg class="ic-line"><use href="#i-fingerprint"/></svg></div>
+  จัดทำเพื่อใช้งานภายในหน่วยงาน · เข้าสู่ระบบก่อนเริ่มใช้งานทุกครั้ง<br>
+  ต้องต่ออินเทอร์เน็ตขณะใช้งาน · แนะนำเปิดด้วย Chrome หรือ Edge
+</footer>
+</body>
+</html>
